@@ -1,106 +1,160 @@
+
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { getPosts, formatPostDate } from "../lib/posts";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://benpalkowski.com/",
+    types: {
+      "application/rss+xml": "https://benpalkowski.com/rss.xml",
+    },
+  },
+};
 
 export default function HomePage() {
+  const recentPosts = getPosts().slice(0, 3);
+
   return (
-    <main className="space-y-20">
+    <main className="homepage">
 
-      <section className="space-y-8 pt-12">
+      <section className="home-introduction">
 
-        <div className="space-y-4">
+        <div className="home-introduction-text">
 
-          <h1 className="text-5xl font-bold tracking-tight max-w-4xl leading-tight">
-            Benjamin Palkowski
-          </h1>
+          <h1>Welcome!</h1>
+
+          <p>
+            By way of background, I am an attorney, CPA,
+            estate planner and nonprofit consultant at Old
+            Colony Law in Western Massachusetts. Please visit{" "}
+            <a href="https://www.oldcolonylaw.com">
+              Old Colony Law’s website
+            </a>{" "}
+            to learn more about my services.
+          </p>
+
+ <p>
+  Here on my personal website, I share my takes and
+  commentary on estate planning, tax, and the legal
+  profession.
+</p>
+
+          <p>
+            Please feel welcome to be in touch with me by{" "}
+            <a href="https://go.oncehub.com/benpalkowski">
+              scheduling a consultation
+            </a>
+            ,{" "}
+            <a href="mailto:ben@OldColonyLaw.com">
+              sending me an email
+            </a>{" "}
+            or{" "}
+            <a href="https://www.linkedin.com/in/benpalkowski/">
+              connecting with me on LinkedIn
+            </a>
+            .
+          </p>
+
+          <div className="home-signature">
+            <p>Sláinte!</p>
+            <br />
+            <p>Ben Palkowski</p>
+          </div>
 
         </div>
 
-        <p className="text-xl text-gray-600 leading-relaxed max-w-3xl">
-          Ben Palkowski is a dual-licensed attorney and CPA, serving Western Massachusetts in connection with estate planning, tax, trust administration and IRA planning. Please visit <a href="https://www.oldcolonylaw.com">Old Colony Law</a> for more about Ben's estate planning legal services or <a href="https://www.fiscalhighlands.com">the Fiscal Highlands website</a> to learn more about his accounting, campaign finance, and nonprofit consulting services.
+        <div className="home-portrait">
+          <Image
+            src="/images/photo.jpg"
+            alt="Ben Palkowski"
+            width={700}
+            height={400}
+            priority
+          />
+        </div>
+
+      </section>
+
+      <section className="home-recent-posts">
+
+        <h2>Recent Posts</h2>
+
+        {recentPosts.length === 0 ? (
+          <p>New posts will appear here.</p>
+        ) : (
+          <div className="home-post-list">
+            {recentPosts.map((post) => (
+              <article
+                key={post.slug}
+                className="home-post"
+              >
+                <p className="home-post-date">
+                  {formatPostDate(post.date)}
+                </p>
+
+                <h3>
+                  <Link href={`/posts/${post.slug}`}>
+                    {post.title}
+                  </Link>
+                </h3>
+
+                {post.description && (
+                  <p>{post.description}</p>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+
+        <Link href="/posts" className="home-all-posts">
+          View all posts →
+        </Link>
+
+      </section>
+
+      <section className="home-biography">
+
+        <h2>About Ben</h2>
+
+        <p>
+          Benjamin Palkowski is a dual-licensed attorney-CPA
+          and co-owner of{" "}
+          <a href="https://www.oldcolonylaw.com">
+            Old Colony Law
+          </a>
+          , a Massachusetts law office that focuses on estate
+          planning, with particular emphasis on estate tax
+          minimization and asset protection planning.
+        </p>
+
+        <p>
+          Previously, Ben worked as a lobbyist, focusing
+          primarily on tax and health care issues – first
+          for a labor union, and then for a large northern
+          New England law firm, where he represented Fortune
+          500 corporations and trade associations and
+          facilitated negotiations between lawmakers from
+          both political parties.
+        </p>
+
+        <p>
+          Ben has also worked in various capacities for
+          numerous local and national nonprofit organizations
+          and advises charities, social welfare organizations,
+          trade associations and political entities in the
+          areas of planned giving, campaign finance and
+          nonprofit compliance.
+        </p>
+
+        <p>
+          Ben is originally from Vermont and lives in Western
+          Massachusetts with his wife and cat.
         </p>
 
       </section>
 
-<div
-  style={{
-    display: "flex",
-    justifyContent: "center",
-    gap: "30px",
-    alignItems: "center",
-  }}
->
-   <a
-    href="https://www.oldcolonylaw.com"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-  <Image
-    src="/images/old-colony-law-logo-ben-palkowkski.png"
-    alt="Logo 1"
-    width={150}
-    height={150}
-  />
-  </a>
-  <a
-    href="https://www.fiscalhighlands.com"
-    target="_blank"
-    rel="noopener noreferrer"
-  >    
-  <Image
-    src="/images/fiscal-highlands-logo-ben-palkowksi.png"
-    alt="Logo 2"
-    width={150}
-    height={150}
-  />
-  </a>
-</div>
-
-      <section className="space-y-6">
-
-  <Image
-    src="/images/photo.jpg"
-    alt="Homepage image"
-    width={700}
-    height={400}
-    className="rounded-3xl w-full max-w-xl mx-auto"
-  />
-
-  <div className="max-w-2xl mx-auto space-y-4">
-
-    <h2 className="text-3xl font-bold text-center">
-      About Benjamin Palkowski
-    </h2>
-
-    <div className="space-y-4">
-
-  <p>
-    Benjamin Palkowski is a dual-licensed attorney-CPA and co-owner of Old Colony Law, a Massachusetts law office that focuses on estate planning, with emphasis upon estate tax minimization planning and asset protection planning.
-  </p>
-
-  <p>
-    Previously, Ben worked as a lobbyist, focusing primarily on tax and health care issues, first for a labor union, and then for a large northern New England law firm, representing Fortune 500 corporations and trade associations, facilitating negotiation between lawmakers from both political parties.
-  </p>
-
-  <p> 
-    Ben has also previously worked in various capacities for numerous nonprofit organizations, and continues to advise nonprofits in the areas of planned giving, campaign finance, and nonprofit fund accounting.
-  </p>
-
-  <p>
-Ben's office is located in Hadley, Massachusetts.
-  </p>
-
-  <p>
-    ben@OldColonyLaw.com
-  </p>
-
-  <p>
-    (802) 279 - 2719
-  </p>
-
-</div>
-
-  </div>
-
-</section>
     </main>
   );
 }

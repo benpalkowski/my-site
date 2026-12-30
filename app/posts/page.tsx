@@ -1,63 +1,77 @@
-import Link from 'next/link';
-import fs from 'fs';
-import path from 'path';
 
-function parseMetadata(fileContent: string) {
-  const parts = fileContent.split('---');
-  const frontmatterRaw = parts[1] || '';
-  const metadata: Record<string, string> = {};
-  
-  frontmatterRaw.split('\n').forEach((line) => {
-    const [key, ...valueParts] = line.split(':');
-    if (key && valueParts.length) {
-      metadata[key.trim()] = valueParts.join(':').trim();
-    }
-  });
-  return metadata;
-}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getPosts, formatPostDate } from "../../lib/posts";
 
-export default function PostsFeedPage() {
-  const contentDirectory = path.join(process.cwd(), 'content');
-  let posts: any[] = [];
+export const metadata: Metadata = {
+  title: "Posts | Ben Palkowski",
+  description:
+    "Commentary by Ben Palkowski on estate planning, tax, and the legal profession.",
+  alternates: {
+    canonical: "https://benpalkowski.com/posts",
+    types: {
+      "application/rss+xml": "https://benpalkowski.com/rss.xml",
+    },
+  },
+};
 
-  if (fs.existsSync(contentDirectory)) {
-    const filenames = fs.readdirSync(contentDirectory);
-    posts = filenames
-      .filter((filename) => filename.endsWith('.md'))
-      .map((filename) => {
-        const slug = filename.replace('.md', '');
-        const filePath = path.join(contentDirectory, filename);
-        const fileContent = fs.readFileSync(filePath, 'utf8');
-        const metadata = parseMetadata(fileContent);
 
-        return {
-          slug,
-          title: metadata.title || slug,
-          date: metadata.date || '',
-          description: metadata.description || '',
-        };
-      });
-  }
+
+export default function PostsPage() {
+  const posts = getPosts();
 
   return (
-    <main style={{ padding: '2rem', maxWidth: '600px', margin: '0 auto', fontFamily: 'sans-serif' }}>
-      <Link href="/" style={{ color: '#888', textDecoration: 'none' }}>← Back to Homepage</Link>
-      <h1 style={{ marginTop: '1rem' }}>My Updates Feed</h1>
-      <hr style={{ margin: '2rem 0' }} />
+    <main className="engagements-page">
+      <section className="engagements-introduction">
+        <h1>Posts</h1>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+        <p>
+          Here I share my takes and commentary on estate
+          planning, tax, and the legal profession.
+        </p>
+      </section>
+
+      <section className="engagements-list">
+        {posts.length === 0 && (
+          <p>Posts will appear here.</p>
+        )}
+
         {posts.map((post) => (
-          <article key={post.slug} style={{ borderBottom: '1px solid #eee', paddingBottom: '1rem' }}>
+          <article
+            className="engagement-entry"
+            key={post.slug}
+          >
+            <time
+              className="engagement-date"
+              dateTime={post.date}
+            >
+              {formatPostDate(post.date)}
+            </time>
+
             <h2>
-              <Link href={`/posts/${post.slug}`} style={{ color: '#0070f3', textDecoration: 'none' }}>
+              <Link href={`/posts/${post.slug}`}>
                 {post.title}
               </Link>
             </h2>
-            <small style={{ color: '#888' }}>{post.date}</small>
-            <p style={{ color: '#555', marginTop: '0.5rem' }}>{post.description}</p>
+
+            {post.description && (
+              <p className="engagement-description">
+                {post.description}
+              </p>
+            )}
+
+            <p className="engagement-link">
+              <Link href={`/posts/${post.slug}`}>
+                {post.audio
+                  ? "Listen"
+                  : post.video
+                    ? "Watch"
+                    : "Read more"} →
+              </Link>
+            </p>
           </article>
         ))}
-      </div>
+      </section>
     </main>
   );
 }

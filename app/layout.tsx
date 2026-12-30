@@ -1,16 +1,120 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "Ben Palkowski",
-  description: "Estate planning, campaign finance and charitable giving",
+  metadataBase: new URL("https://benpalkowski.com"),
+alternates: {
+  types: {
+    "application/rss+xml": "https://benpalkowski.com/rss.xml",
+  },
+},
+  title: "Ben Palkowski | Attorney & CPA",
+
+  description:
+    "Ben Palkowski is an attorney, CPA, estate planner and nonprofit consultant in Western Massachusetts, sharing commentary on estate planning, tax, and the legal profession.",
+
+  applicationName: "Ben Palkowski",
+
+  authors: [
+    {
+      name: "Ben Palkowski",
+      url: "https://benpalkowski.com",
+    },
+  ],
+
+  creator: "Ben Palkowski",
+
+  publisher: "Ben Palkowski",
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Ben Palkowski",
+    title: "Ben Palkowski | Attorney & CPA",
+    description:
+      "Commentary on estate planning, tax, and the legal profession.",
+    images: [
+      {
+        url: "/images/photo.jpg",
+        alt: "Ben Palkowski",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Ben Palkowski | Attorney & CPA",
+    description:
+      "Commentary on estate planning, tax, and the legal profession.",
+    images: ["/images/photo.jpg"],
+  },
+
+  category: "Legal and professional commentary",
 };
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://benpalkowski.com/#person",
+      name: "Ben Palkowski",
+      alternateName: "Benjamin Palkowski",
+      url: "https://benpalkowski.com",
+      image: "https://benpalkowski.com/images/photo.jpg",
+      jobTitle: "Attorney and Certified Public Accountant",
+      description:
+        "Attorney, CPA, estate planner and nonprofit consultant in Western Massachusetts.",
+      worksFor: {
+        "@type": "Organization",
+        name: "Old Colony Law",
+        url: "https://www.oldcolonylaw.com",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/benpalkowski/",
+      ],
+      knowsAbout: [
+        "Estate Planning",
+        "Estate Tax Planning",
+        "Asset Protection Planning",
+        "Tax Law",
+        "Nonprofit Compliance",
+        "Charitable Giving",
+        "Planned Giving",
+        "Campaign Finance",
+        "Accounting",
+        "Legal Profession",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://benpalkowski.com/#website",
+      url: "https://benpalkowski.com",
+      name: "Ben Palkowski",
+      description:
+        "Personal website and professional commentary by Ben Palkowski.",
+      inLanguage: "en-US",
+      publisher: {
+        "@id": "https://benpalkowski.com/#person",
+      },
+    },
+  ],
+};
+
 
 export default function RootLayout({
   children,
@@ -19,73 +123,94 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={geist.className}>
+      <body>
 
-        <>
-  <main className="max-w-4xl mx-auto px-6 py-10">
-    {children}
-  </main>
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(structuredData).replace(
+      /</g,
+      "\\u003c"
+    ),
+  }}
+/>
 
- <footer className="border-t mt-20">
-  <div className="max-w-4xl mx-auto px-6 py-10 text-center space-y-4">
+        {/* WEBSITE HEADER */}
 
-    <p className="text-gray-600">
-      Interested in working together?
-    </p>
+        <header className="site-header">
+
+          <Link href="/" className="site-name">
+            Ben Palkowski
+          </Link>
+
+          <nav
+            className="site-navigation"
+            aria-label="Main navigation"
+          >
+            <Link href="/">Home</Link>
+
+            <Link href="/speaking-writing">
+              Speaking &amp; Writing
+            </Link>
+
+            <Link href="/posts">Posts</Link>
+
+            <Link href="/contact">Contact</Link>
+          </nav>
+
+        </header>
+
+        {/* INDIVIDUAL PAGE CONTENT */}
+
+        <div className="site-content">
+          {children}
+        </div>
+
+        {/* WEBSITE FOOTER */}
+
+
+<footer className="site-footer">
+  <div className="footer-inner">
+    <p>Interested in working together?</p>
 
     <a
+      className="consultation-button"
       href="https://go.oncehub.com/benpalkowski"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-block rounded-lg bg-black text-white px-6 py-3 hover:opacity-90 transition"
     >
-      Book a Consultation with Ben Palkowski
+      Schedule a Consultation
     </a>
 
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginTop: "30px",
-      }}
-    >
-      <a
-        href="https://www.oldcolonylaw.com"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/images/old-colony-law-logo-ben-palkowkski.png"
-          alt="Old Colony Law"
-          width="120"
-        />
+    <div className="footer-links">
+      <a href="mailto:ben@OldColonyLaw.com">
+        Email
       </a>
-  <p
-    style={{
-      color: "#666",
-      fontSize: ".9rem",
-      margin: "0 20px",
-    }}
-  >
-    © Ben Palkowski, {new Date().getFullYear()}
-  </p>
-      <a
-        href="https://fiscalhighlands.com"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/images/fiscal-highlands-logo-ben-palkowksi.png"
-          alt="Second Logo"
-          width="120"
-        />
+
+      <span>|</span>
+
+      <a href="https://www.linkedin.com/in/benpalkowski/">
+        LinkedIn
+      </a>
+
+      <span>|</span>
+
+      <a href="https://www.oldcolonylaw.com">
+        Old Colony Law
       </a>
     </div>
 
+    <p className="footer-disclaimer">
+      The content on this website is for informational
+      purposes only. No professional relationship is
+      established by use of this website.
+    </p>
+
+    <p className="copyright">
+      © {new Date().getFullYear()} Ben Palkowski
+    </p>
   </div>
 </footer>
-</>
+
+
       </body>
     </html>
   );

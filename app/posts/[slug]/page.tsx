@@ -1,124 +1,187 @@
 
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import fs from 'fs';
-import path from 'path';
-import { marked } from 'marked';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { marked } from "marked";
+import {
+  getAllPosts,
+  getPost,
+  formatPostDate,
+} from "../../../lib/posts";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-function parseMarkdown(fileContent: string) {
-  const parts = fileContent.split('---');
-  const frontmatterRaw = parts[1] || '';
-  const body = parts.slice(2).join('---');
-
-  const metadata: Record<string, string> = {};
-
-  frontmatterRaw.split('\n').forEach((line) => {
-    const [key, ...valueParts] = line.split(':');
-    if (key && valueParts.length) {
-      metadata[key.trim()] = valueParts.join(':').trim();
-    }
-  });
-
-  return { metadata, body };
+export function generateStaticParams() {
+  return getAllPosts().map((post) => ({
+    slug: post.slug,
+  }));
 }
 
-export async function generateStaticParams() {
-  const contentDirectory = path.join(process.cwd(), 'content');
-  if (!fs.existsSync(contentDirectory)) return [];
 
-  const filenames = fs.readdirSync(contentDirectory);
-
-  return filenames
-    .filter((filename) => filename.endsWith('.md'))
-    .map((filename) => ({
-      slug: filename.replace('.md', ''),
-    }));
-}
-
-export default async function StandalonePostPage({ params }: PageProps) {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const post = getPost(slug);
 
-  const filePath = path.join(process.cwd(), 'content', `${slug}.md`);
+  if (!post) return {};
 
-  if (!fs.existsSync(filePath)) {
+  const postUrl = `https://benpalkowski.com/posts/${slug}`;
+
+  return {
+    title: `${post.title} | Ben Palkowski`,
+    description: post.description || undefined,
+
+    alternates: {
+      canonical: postUrl,
+    },
+
+    openGraph: {
+      title: post.title,
+      description: post.description || undefined,
+      url: postUrl,
+      siteName: "Ben Palkowski",
+      type: "article",
+      authors: ["Ben Palkowski"],
+      publishedTime: post.date || undefined,
+      images: ["/images/photo.jpg"],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description || undefined,
+      images: ["/images/photo.jpg"],
+    },
+  };
+}
+
+
+export default async function StandalonePostPage({
+  params,
+}: PageProps) {
+  const { slug } = await params;
+  const post = getPost(slug);
+
+  if (!post) {
     notFound();
   }
 
-  const fileContent = fs.readFileSync(filePath, 'utf8');
-  const { metadata, body } = parseMarkdown(fileContent);
-  const htmlContent = await marked(body);
+  const htmlContent = await marked(post.body);
+
+const articleData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.title,
+  description: post.description || undefined,
+  datePublished: post.date || undefined,
+  inLanguage: "en-US",
+  url: `https://benpalkowski.com/posts/${slug}`,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": `https://benpalkowski.com/posts/${slug}`,
+  },
+  author: {
+    "@type": "Person",
+    "@id": "https://benpalkowski.com/#person",
+    name: "Ben Palkowski",
+    url: "https://benpalkowski.com",
+  },
+  publisher: {
+    "@id": "https://benpalkowski.com/#person",
+  },
+};
+
 
   return (
-    <main
-      style={{
-        padding: '2rem',
-        maxWidth: '600px',
-        margin: '0 auto',
-        fontFamily: 'sans-serif',
-      }}
-    >
+    <main className="individual-post">
+
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(articleData).replace(
+      /</g,
+      "\\u003c"
+    ),
+  }}
+/>
+
       <Link
-        href="/posts"
-        style={{ color: '#888', textDecoration: 'none' }}
+        className="post-back-link"
+        href={post.feed ? "/posts" : "/speaking-writing"}
       >
-        ← Back to Feed
+        ← Back to {post.feed ? "Posts" : "Speaking & Writing"}
       </Link>
 
-      <article style={{ marginTop: '2rem' }}>
-        <h1 style={{ marginBottom: '0.5rem' }}>
-          {metadata.title || slug}
-        </h1>
+      <article>
+        <header className="post-header">
+          <h1>{post.title}</h1>
 
-        <small
-          style={{
-            color: '#888',
-            display: 'block',
-            marginBottom: '1.5rem',
-          }}
-        >
-          {metadata.date || 'No date provided'}
-        </small>
+          <p className="post-author">
+            By Ben Palkowski
+          </p>
 
-        {/* Optional audio player */}
-        {metadata.audio && (
-          <section style={{ marginBottom: '2rem' }}>
-            <h3>Listen to this post</h3>
+          {post.date && (
+            <time dateTime={post.date}>
+              {formatPostDate(post.date)}
+            </time>
+          )}
+        </header>
+
+        {post.audio && (
+          <section className="post-media">
+            <h2>Listen to this post</h2>
             <audio
               controls
               preload="none"
-              style={{ width: '100%' }}
-              src={metadata.audio}
+              src={post.audio}
             >
               Your browser does not support audio playback.
             </audio>
           </section>
         )}
 
-        {/* Article text */}
+        {post.video && (
+          <section className="post-media">
+            <h2>Watch this post</h2>
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              src={post.video}
+            >
+              Your browser does not support video playback.
+            </video>
+          </section>
+        )}
+
         <div
-          dangerouslySetInnerHTML={{ __html: htmlContent }}
-          style={{ lineHeight: '1.6', fontSize: '1.1rem' }}
+          className="post-body"
+          dangerouslySetInnerHTML={{
+            __html: htmlContent,
+          }}
         />
 
-        {/* Optional Substack link */}
-        {metadata.substack && (
-          <div style={{ marginTop: '2rem' }}>
+        {post.substack && (
+          <p className="post-external-link">
             <a
-              href={metadata.substack}
+              href={post.substack}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                color: '#2563eb',
-                textDecoration: 'none',
-              }}
             >
               Listen to the podcast on Substack →
             </a>
-          </div>
+          </p>
+        )}
+
+        {post.url && (
+          <p className="post-external-link">
+            <a href={post.url}>
+              {post.linkText || "Learn more"} →
+            </a>
+          </p>
         )}
       </article>
     </main>

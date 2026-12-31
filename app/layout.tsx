@@ -13,7 +13,7 @@ alternates: {
   title: "Ben Palkowski | Attorney & CPA",
 
   description:
-    "Ben Palkowski is an attorney, CPA, estate planner and nonprofit consultant in Western Massachusetts, sharing commentary on estate planning, tax, and the legal profession.",
+    "Ben Palkowski is an attorney, CPA, estate planner and nonprofit consultant in Western Massachusetts, sharing insights on estate planning, tax, philanthropy, campaign finance and the legal profession.",
 
   applicationName: "Ben Palkowski",
 
@@ -46,7 +46,7 @@ alternates: {
     siteName: "Ben Palkowski",
     title: "Ben Palkowski | Attorney & CPA",
     description:
-      "Commentary on estate planning, tax, and the legal profession.",
+      "Estate planning, tax, campaign finance and philanthropy.",
     images: [
       {
         url: "/images/photo.jpg",
@@ -59,7 +59,7 @@ alternates: {
     card: "summary_large_image",
     title: "Ben Palkowski | Attorney & CPA",
     description:
-      "Commentary on estate planning, tax, and the legal profession.",
+      "Estate planning, tax, campaign finance and philanthropy.",
     images: ["/images/photo.jpg"],
   },
 

@@ -110,9 +110,9 @@ const articleData = {
 
       <Link
         className="post-back-link"
-        href={post.feed ? "/posts" : "/speaking-writing"}
+        href={post.feed ? "/posts" : "/speaking-publications"}
       >
-        ← Back to {post.feed ? "Posts" : "Speaking & Writing"}
+        ← Back to {post.feed ? "Posts" : "Speaking & Publications"}
       </Link>
 
       <article>

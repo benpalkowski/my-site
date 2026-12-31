@@ -149,8 +149,8 @@ export default function RootLayout({
           >
             <Link href="/">Home</Link>
 
-            <Link href="/speaking-writing">
-              Speaking &amp; Writing
+            <Link href="/speaking-publications">
+              Speaking &amp; Publications
             </Link>
 
             <Link href="/posts">Posts</Link>

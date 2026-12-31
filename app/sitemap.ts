@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: baseUrl,
     },
     {
-      url: `${baseUrl}/speaking-writing`,
+      url: `${baseUrl}/speaking-publications`,
     },
     {
       url: `${baseUrl}/posts`,

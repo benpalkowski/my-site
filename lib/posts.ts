@@ -17,7 +17,10 @@ export type Post = {
 };
 
 export function parseMarkdown(fileContent: string) {
-  const normalized = fileContent.replace(/\r\n/g, "\n");
+  const normalized = fileContent
+  .replace(/^\uFEFF/, "")
+  .replace(/\r\n/g, "\n")
+  .trimStart();
   const match = normalized.match(
     /^---\n([\s\S]*?)\n---(?:\n|$)/
   );

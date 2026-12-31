@@ -143,20 +143,29 @@ export default function RootLayout({
             Ben Palkowski
           </Link>
 
-          <nav
-            className="site-navigation"
-            aria-label="Main navigation"
-          >
-            <Link href="/">Home</Link>
+     
+<nav
+  className="site-navigation"
+  aria-label="Main navigation"
+>
+  <Link href="/">Home</Link>
 
-            <Link href="/speaking-publications">
-              Speaking &amp; Publications
-            </Link>
+  <Link href="/speaking-publications">
+    Speaking &amp; Publications
+  </Link>
 
-            <Link href="/posts">Posts</Link>
+  <Link href="/posts">Posts</Link>
 
-            <Link href="/contact">Contact</Link>
-          </nav>
+  <Link href="/contact">Contact</Link>
+
+  <a
+    href="/consultation/"
+    className="nav-consultation-button"
+  >
+    Schedule a Consultation
+  </a>
+</nav>
+
 
         </header>
 

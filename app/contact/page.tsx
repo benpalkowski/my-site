@@ -54,16 +54,11 @@ export default function ContactPage() {
       <section className="contact-section">
         <h2>Consultations</h2>
         <p>
-          To schedule a consultation, please use
-          my online scheduling calendar.
+          To schedule a consultation, please use my{" "}
+          <a href="/consultation/">
+            online scheduling calendar
+          </a>.
         </p>
-
-        <a
-          className="consultation-button"
-          href="https://go.oncehub.com/benpalkowski"
-        >
-          Schedule a Consultation
-        </a>
       </section>
     </main>
   );

@@ -175,7 +175,7 @@ export default function RootLayout({
 
     <a
       className="consultation-button"
-      href="https://go.oncehub.com/benpalkowski"
+     href="/consultation/"
     >
       Schedule a Consultation
     </a>
@@ -197,6 +197,28 @@ export default function RootLayout({
         Old Colony Law
       </a>
     </div>
+
+<div className="footer-addresses">
+
+  <div className="footer-address">
+    <h3>Office Address</h3>
+    <address>
+      245 Russell Street<br />
+      Unit 14<br />
+      Hadley, Massachusetts
+    </address>
+  </div>
+
+  <div className="footer-address">
+    <h3>Mailing Address</h3>
+    <address>
+      c/o Old Colony Law<br />
+      PO Box 772<br />
+      Hadley, MA 01035
+    </address>
+  </div>
+
+</div>
 
     <p className="footer-disclaimer">
       The content on this website is for informational

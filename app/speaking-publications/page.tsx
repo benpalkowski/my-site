@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 type Engagement = {
+  type: "speaking" | "publication";
   date: string;
   title: string;
   organization?: string;
@@ -83,7 +84,7 @@ export default function SpeakingPublicationsPage() {
 
         <p>
           I welcome inquiries regarding speaking engagements,
-          publication opportunities and other professional
+          writing opportunities and other professional
           collaborations. Please feel welcome to{" "}
           <a href="mailto:ben@OldColonyLaw.com">
             contact me by email
@@ -105,12 +106,15 @@ export default function SpeakingPublicationsPage() {
             key={`${engagement.date}-${engagement.title}-${index}`}
           >
 
-            <time
-              className="engagement-date"
-              dateTime={engagement.date}
-            >
-              {formatEngagementDate(engagement.date)}
-            </time>
+         <div className="engagement-date">
+  <time dateTime={engagement.date}>
+    {formatEngagementDate(engagement.date)}
+  </time>
+  {" · "}
+  {engagement.type === "speaking"
+    ? "Speaking Engagement"
+    : "Publication"}
+</div>
 
             <h2>{engagement.title}</h2>
 

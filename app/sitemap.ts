@@ -20,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/contact`,
     },
+    {
+      url: `${baseUrl}/consultation/`,
+    },
   ];
 
   const posts: MetadataRoute.Sitemap = getAllPosts().map(

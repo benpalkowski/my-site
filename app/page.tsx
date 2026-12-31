@@ -26,24 +26,30 @@ export default function HomePage() {
           <h1>Welcome!</h1>
 
           <p>
+            Thank you for checking in.
+          </p>
+          
+          <p>
             By way of background, I am an attorney, CPA,
             estate planner and nonprofit consultant at Old
-            Colony Law in Western Massachusetts. Please visit{" "}
+            Colony Law in Western Massachusetts.
+          </p>
+
+          <p>
+            You are welcome to visit{" "}
             <a href="https://www.oldcolonylaw.com">
               Old Colony Law’s website
             </a>{" "}
-            to learn more about my services.
+            to learn more about my services. Here, I share
+            my takes and insights on estate planning, tax,
+            philanthropy and campaign finance issues, as
+            well as my perspective on the legal profession
+            and how we can better serve our clients.
           </p>
-
- <p>
-  Here on my personal website, I share my takes and
-  commentary on estate planning, tax, and the legal
-  profession.
-</p>
 
           <p>
             Please feel welcome to be in touch with me by{" "}
-            <a href="https://go.oncehub.com/benpalkowski">
+            <a href="/consultation/">
               scheduling a consultation
             </a>
             ,{" "}

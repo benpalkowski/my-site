@@ -599,3 +599,72 @@ img {
   margin-top: 24px;
   font-size: 14px;
 }
+
+/* FOOTER ADDRESSES */
+
+.footer-addresses {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px 56px;
+  margin: 28px 0;
+  text-align: center;
+}
+
+.footer-address {
+  flex: 0 1 220px;
+}
+
+.footer-address h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.footer-address address {
+  font-style: normal;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .footer-addresses {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .footer-address {
+    flex: none;
+  }
+}
+
+/* CONSULTATION PAGE */
+
+.consultation-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.consultation-calendar {
+  width: 100%;
+  margin: 28px auto;
+}
+
+.consultation-fallback {
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .consultation-page {
+    padding: 24px 12px;
+  }
+
+  .consultation-calendar {
+    margin: 20px auto;
+  }
+}
